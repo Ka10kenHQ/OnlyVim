@@ -1,66 +1,5 @@
 local themes = {}
 
-themes.color_buddy = function()
-	local colorbuddy = require("colorbuddy")
-
-	colorbuddy.colorscheme("my-colorscheme-name")
-
-	local Color = colorbuddy.Color
-	local colors = colorbuddy.colors
-	local Group = colorbuddy.Group
-	local groups = colorbuddy.groups
-	local styles = colorbuddy.styles
-
-	Color.new("background", "#282c34")
-	Color.new("red", "#cc6666")
-	Color.new("green", "#99cc99")
-	Color.new("yellow", "#f0c674")
-
-	Group.new("Function", colors.yellow, colors.background, styles.bold)
-	Group.new("luaFunctionCall", groups.Function, groups.Function, groups.Function)
-
-	Group.new("Error", colors.red:light(), nil, styles.bold)
-
-	Group.new("italicBoldFunction", colors.green, groups.Function, styles.bold + styles.italic)
-
-	Group.new("boldFunction", colors.yellow, colors.background, groups.italicBoldFunction - styles.italic)
-
-	vim.cmd.colorscheme("gruvbuddy")
-
-	-- vim.cmd([[
-	-- 	highlight LineNr guibg=NONE ctermbg=NONE
-	-- 	highlight CursorLineNr guifg=#88c0d0 gui=bold guibg=NONE
-	-- 	highlight Normal guibg=NONE ctermbg=NONE
-	-- 	highlight NormalNC guibg=NONE ctermbg=NONE
-	-- 	highlight SignColumn guibg=NONE
-	-- 	highlight EndOfBuffer guibg=NONE
-	-- 	highlight VertSplit guibg=NONE
-	-- ]])
-end
-
-themes.rose_pine = function()
-	require("rose-pine").setup({
-		variant = "auto",
-		dark_variant = "main",
-		dim_inactive_windows = false,
-		extend_background_behind_borders = true,
-
-		enable = {
-			terminal = true,
-			legacy_highlights = true,
-			migrations = true,
-		},
-
-		styles = {
-			bold = true,
-			italic = true,
-			transparency = false,
-		},
-	})
-
-	vim.cmd("colorscheme rose-pine")
-end
-
 themes.vague = function()
 	require('vague').setup({
 		transparent = true, -- If true, background is not set
@@ -96,17 +35,13 @@ themes.vague = function()
 	vim.cmd.colorscheme('vague')
 end
 
-themes.gorgorithm = function()
-	require("base16-colorscheme").with_config({
-		telescope = true,
-		indentblankline = true,
-		notify = true,
-		ts_rainbow = true,
-		cmp = true,
-		illuminate = true,
-		dapui = true,
-	})
-	vim.cmd("colorscheme base16-black-metal-gorgoroth")
+themes.monokai = function ()
+	require('monokai').setup { palette = require('monokai').retro }
+end
+
+themes.miasma = function ()
+	-- require('miasma').setup({})
+	vim.cmd("colorscheme miasma")
 end
 
 return themes

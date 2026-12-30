@@ -5,7 +5,6 @@ vim.diagnostic.config({
 
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 capabilities.workspace.didChangeWatchedFiles.dynamicRegistration = false
-capabilities = require("blink.cmp").get_lsp_capabilities(capabilities)
 
 vim.api.nvim_create_autocmd("LspAttach", {
 	callback = function(args)
@@ -17,6 +16,8 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		vim.keymap.set("n", "K", vim.lsp.buf.hover, { buffer = bufnr })
 		vim.keymap.set("n", "<space>cr", vim.lsp.buf.rename, { buffer = bufnr })
 		vim.keymap.set("n", "<space>ca", vim.lsp.buf.code_action, { buffer = bufnr })
+
+		-- vim.lsp.inlay_hint.enable(true)
 	end,
 })
 
@@ -60,6 +61,11 @@ vim.lsp.config("gopls", {
 			},
 		},
 	},
+})
+
+
+vim.lsp.config("html", {
+	capabilities = capabilities
 })
 
 vim.lsp.config("ts_ls", {
@@ -125,7 +131,9 @@ local lsp_by_ft = {
 	cs = { "roslyn" },
 	typst = { "tinymist" },
 	svelte = { "svelte" },
-	c = { "clangd" }
+	c = { "clangd" },
+	cpp = { "clangd" },
+	html = { "html" },
 }
 
 vim.api.nvim_create_autocmd("FileType", {

@@ -3,8 +3,6 @@ vim.pack.add({
 	{ src = "https://github.com/williamboman/mason.nvim" },
 	{ src = "https://github.com/williamboman/mason-lspconfig.nvim" },
 	{ src = "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim" },
-
-	{ src = "https://github.com/j-hui/fidget.nvim" },
 })
 
 require("mason").setup()
@@ -23,6 +21,12 @@ require("mason-tool-installer").setup({
 	run_on_start = false,
 })
 
-require("fidget").setup({})
+vim.api.nvim_create_autocmd("LspAttach", {
+	once = true,
+	callback = function()
+		vim.pack.add({ { src = "https://github.com/j-hui/fidget.nvim" } })
+		require("fidget").setup({})
+	end,
+})
 
 require("configs.lsp")

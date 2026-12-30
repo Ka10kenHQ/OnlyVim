@@ -7,7 +7,7 @@ vim.g.have_nerd_font = true
 
 vim.opt.number = true
 
-vim.opt.relativenumber = true
+vim.opt.relativenumber = false
 
 vim.opt.mouse = "a"
 
@@ -39,7 +39,7 @@ vim.opt.signcolumn = "yes"
 vim.opt.colorcolumn = "100"
 vim.opt.updatetime = 50
 
--- vim.o.cmdheight = 0
+vim.o.cmdheight = 0
 
 vim.opt.splitright = true
 vim.opt.splitbelow = true
@@ -57,6 +57,8 @@ vim.opt.autowrite = false
 vim.opt.hlsearch = true
 vim.opt.incsearch = true
 
+vim.opt.laststatus = 3
+
 vim.loader.enable()
 
 vim.api.nvim_create_autocmd("TextYankPost", {
@@ -67,6 +69,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 })
 
 -- disable startup text
-vim.opt.shortmess:append("I")
+-- vim.opt.shortmess:append("I")
 
 require("vim._core.ui2").enable()
